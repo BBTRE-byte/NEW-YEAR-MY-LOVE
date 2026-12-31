@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feliz año, mi amor</title>
+<meta name="claude:search" content="Tarjeta interactiva de Año Nuevo en español. Se toca una botella de champaña para agitarla y destaparla, la espuma llena la pantalla y luego aparecen una carta y fuegos artificiales.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(#1b1446,#4a1f5c);color:#fff4ec;font-family:Fraunces,Georgia,serif;text-align:center;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+main{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:5vh}
+#pirotecnia{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 70%,#35245f,#0d0a26);transition:opacity 1.2s}
+#pirotecnia[hidden]{display:none}
+#pirotecnia.fuera{opacity:0;pointer-events:none}
+#pirotecnia svg{width:80vw;max-width:340px;height:82vh;height:82dvh;overflow:visible;touch-action:manipulation}
+#nave{transition:transform 1s ease-in}
+#mecha{cursor:pointer;outline:none}
+#mecha:focus-visible circle{stroke:#ffd27a}
+#hilo{stroke-dasharray:1;transition:stroke-dashoffset 1.5s linear}
+h1{font-size:clamp(1.35rem,6.2vw,2.5rem);line-height:1.15;margin:0 auto .5rem;width:62vw;max-width:24rem}
+#carta{width:58vw;max-width:22rem;margin:0 auto;font-size:clamp(.82rem,3.3vw,1.05rem);line-height:1.4}
+#carta p{margin:.4rem 0}
+[hidden]{display:none}
+#espuma{position:fixed;inset:0;z-index:3;overflow:hidden;pointer-events:none;transition:opacity 1.5s}
+#espuma i{position:absolute;width:max(44vw,20vh);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#fff8e4 60%,#f1dca6);transform:translate(-50%,-50%) scale(0);transition:transform .6s ease-out}
+#portada{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 60%,#5a2a6e,#140e35);transition:opacity 1s}
+#portada.fuera{opacity:0;pointer-events:none}
+#botella{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+#botella svg{display:block;width:72vw;max-width:340px;height:85vh;height:85dvh;overflow:visible}
+#aviso{margin:0 1rem 1vh;font-size:1.2rem}
+#botella.agita svg{animation:agita .5s}
+@keyframes agita{20%,60%{transform:rotate(calc(var(--f)*-1deg))}40%,80%{transform:rotate(calc(var(--f)*1deg))}}
+#corcho{transition:transform .8s ease-out,opacity .8s}
+.destapada #corcho{transform:translate(70px,-260px) rotate(400deg);opacity:0}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="pirotecnia" hidden>
+  <h2 id="pista">Enciéndelo mi amor :D</h2>
+  <svg viewBox="0 0 100 300">
+    <g id="nave">
+      <path d="M47 170h6v80h-6z" fill="#c99a62"/>
+      <path d="M28 70h44v120H28z" fill="#ff5c8a"/>
+      <path d="M28 100h44v18H28zM28 140h44v18H28z" fill="#fff4ec"/>
+      <path d="M50 5L80 70H20z" fill="#ffd27a"/>
+      <path d="M28 150L8 200h20zM72 150l20 50H72z" fill="#ffd27a"/>
+    </g>
+    <g id="mecha" role="button" tabindex="0" aria-label="Encender la mecha">
+      <path id="hilo" pathLength="1" d="M75 285C95 250 45 245 62 215Q68 200 60 190" fill="none" stroke="#e8d5b0" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="75" cy="282" r="24" fill="#ffd27a33" stroke-width="2"/>
+    </g>
+  </svg>
+</div>
+<div id="portada">
+  <h2 id="aviso">Agita la champaña mi amor</h2>
+  <button id="botella" aria-label="Agitar la champaña">
+    <svg viewBox="14 10 72 290" preserveAspectRatio="none">
+      <path d="M38 40h24v55c0 25 22 35 22 70v115q0 12-12 12H28q-12 0-12-12V165c0-35 22-45 22-70z" fill="#1f5c43"/>
+      <path d="M38 40h24v45H38z" fill="#ffd27a"/>
+      <rect x="22" y="185" width="56" height="65" rx="4" fill="#fff4ec"/>
+      <path id="corcho" d="M36 20q14-10 28 0l-4 22H40z" fill="#c99a62"/>
+    </svg>
+  </button>
+</div>
+<main inert>
+  <h1>Feliz Año Nuevo Mi Niña Hermosa</h1>
+  <div id="carta">
+    <p>gracias por todo lo que pasamos este año, por tus cariños tus besos, y todo el amor que me haz dado mi niña hermosa.</p>
+    <p>espero que nos sigamos amando con esa locura nuestra por este y muchsisisisisimos años mash</p>
+  </div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const c=$('c'),x=c.getContext('2d');let p=[],abierta=false;
+function talla(){c.width=innerWidth;c.height=innerHeight}
+talla();addEventListener('resize',talla);
+function chispa(px,py,dx,dy,color){p.push({x:px,y:py,dx,dy,color,t:70})}
+function fuego(px,py){
+  const color=`hsl(${Math.random()*360},95%,70%)`;
+  for(let i=0;i<60;i++){const a=Math.random()*6.283,v=Math.random()*4+1;chispa(px,py,Math.cos(a)*v,Math.sin(a)*v,color)}
+}
+(function anima(){
+  x.clearRect(0,0,c.width,c.height);
+  p=p.filter(q=>q.t-->0);
+  for(const q of p){q.x+=q.dx;q.y+=q.dy;if(q.freno){q.dx*=q.freno;q.dy*=q.freno;if(!q.quieto)q.y+=.25}else q.dy+=.08;x.globalAlpha=Math.min(1,q.t/70);x.fillStyle=q.color;x.fillRect(q.x,q.y,4,4)}
+  requestAnimationFrame(anima);
+})();
+addEventListener('pointerdown',e=>{if(abierta)fuego(e.clientX,e.clientY)});
+
+// Champaña
+let toques=0;
+const botella=$('botella');
+botella.onclick=()=>{
+  if(toques>=5)return;
+  toques++;
+  botella.style.setProperty('--f',toques*4);
+  botella.classList.remove('agita');void botella.offsetWidth;botella.classList.add('agita');
+  navigator.vibrate?.(60);
+  $('aviso').textContent=`¡Agítala más! ${toques}/5`;
+  if(toques===5)destapar();
+};
+function destapar(){
+  botella.classList.add('destapada');
+  const r=$('corcho').getBoundingClientRect();
+  for(let i=0;i<250;i++)setTimeout(()=>chispa(r.x+r.width/2,r.bottom,(Math.random()-.5)*5,-Math.random()*10-3,Math.random()<.5?'#fff4ec':'#ffd27a'),i*4);
+  const espuma=document.createElement('div');espuma.id='espuma';document.body.append(espuma);
+  for(let f=0;f<10;f++)for(let k=0;k<6;k++){
+    const b=document.createElement('i');
+    b.style.left=k*20+(Math.random()*8-4)+'%';
+    b.style.top=f*11.2+(Math.random()*4-2)+'%';
+    espuma.append(b);
+    setTimeout(()=>b.style.transform='translate(-50%,-50%) scale(1)',500+(9-f)*130+Math.random()*150);
+  }
+  setTimeout(()=>espuma.style.opacity=0,3200);
+  setTimeout(()=>{espuma.remove()},4800);
+  setTimeout(()=>{
+    $('portada').classList.add('fuera');
+    $('pirotecnia').hidden=false;
+  },2600);
+}
+
+// Cohete de corazón
+let encendido=false;
+function corazon(){
+  const ux=Math.min(c.width*.47,c.height*.4)/16,uy=Math.min(c.height*.027,ux*2);
+  const px=c.width/2,py=c.height/2-uy;
+  for(let i=0;i<180;i++){
+    const a=i/180*6.283;
+    const hx=16*Math.sin(a)**3,hy=-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a));
+    p.push({x:px,y:py,dx:hx*ux/20,dy:hy*uy/20,freno:.95,quieto:true,color:i%3?'#ff5c8a':'#ffd27a',t:1e9});
+  }
+}
+function encender(){
+  if(encendido)return;encendido=true;
+  const hilo=$('hilo'),largo=hilo.getTotalLength(),inicio=performance.now();
+  hilo.style.strokeDashoffset=-1;
+  $('pista').textContent='POR UN AÑO MAS JUNTO A TI';
+  (function quema(ahora){
+    const t=Math.max(0,Math.min(1,(ahora-inicio)/1500));
+    const q=hilo.getPointAtLength(largo*t).matrixTransform(hilo.getScreenCTM());
+    for(let i=0;i<3;i++)chispa(q.x,q.y,(Math.random()-.5)*3,-Math.random()*2,'#ffd27a');
+    if(t<1)requestAnimationFrame(quema);else volar();
+  })(inicio);
+}
+function volar(){
+  navigator.vibrate?.(120);
+  $('mecha').style.display='none';
+  $('nave').style.transform='translateY(-500px)';
+  const inicio=performance.now();
+  (function estela(ahora){
+    const r=$('nave').getBoundingClientRect();
+    for(let i=0;i<3;i++)chispa(r.x+r.width/2,r.bottom,(Math.random()-.5)*2,2,'#ffd27a');
+    if(ahora-inicio<1000)requestAnimationFrame(estela);
+    else{
+      $('nave').style.display='none';
+      corazon();
+      setTimeout(()=>{
+        $('pirotecnia').classList.add('fuera');
+        document.querySelector('main').inert=false;
+        abierta=true;
+      },400);
+    }
+  })(inicio);
+}
+$('mecha').addEventListener('click',encender);
+$('mecha').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();encender()}});
+</script>
+</body>
+</html>
